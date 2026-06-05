@@ -1,0 +1,461 @@
+﻿<style>
+:root {
+  --color-background: #050B18;
+  --color-surface: rgba(8, 18, 36, 0.9);
+  --color-surface-strong: rgba(12, 25, 50, 0.98);
+  --color-border: rgba(103, 178, 255, 0.25);
+  --color-border-tertiary: rgba(255,255,255,0.08);
+  --color-text-primary: #E9F2FF;
+  --color-text-secondary: #A7B7D8;
+  --color-text-info: #8AC6FF;
+  --color-background-info: rgba(56, 111, 255, 0.14);
+  --color-background-success: rgba(24, 158, 117, 0.16);
+  --color-text-success: #8EE2B6;
+  --color-background-danger: rgba(226, 75, 74, 0.16);
+  --color-text-danger: #FF9797;
+  --color-background-warning: rgba(255, 184, 77, 0.18);
+  --color-text-warning: #FFD37E;
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+  --border-radius-sm: 12px;
+  --border-radius-md: 18px;
+  --border-radius-lg: 28px;
+  --shadow-soft: 0 18px 45px rgba(0,0,0,0.24);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; font-family: var(--font-sans); color: var(--color-text-primary); background: radial-gradient(circle at top left, rgba(47, 125, 255, 0.16), transparent 26%), radial-gradient(circle at bottom right, rgba(30, 218, 255, 0.08), transparent 18%), linear-gradient(180deg, #040815 0%, #09131D 100%); }
+body { padding: 24px; }
+button { appearance: none; border: none; background: linear-gradient(135deg, rgba(56, 111, 255, 0.96), rgba(78, 196, 255, 0.92)); color: white; cursor: pointer; border-radius: 14px; padding: 14px 18px; font-weight: 700; transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 20px 38px rgba(10,34,75,0.22); }
+button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+button:active { transform: translateY(0); }
+.page { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
+.hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 22px; border-radius: var(--border-radius-lg); border: 1px solid rgba(255,255,255,0.1); background: rgba(8,16,34,0.9); box-shadow: var(--shadow-soft); backdrop-filter: blur(16px); }
+.hero .title { margin: 0; font-size: clamp(1.6rem,2vw,2.3rem); letter-spacing:-0.03em; }
+.hero .subtitle { margin: 8px 0 0; color: var(--color-text-secondary); font-size:0.98rem; }
+.nav { display:flex; flex-wrap:wrap; gap:10px; margin:0 -4px; }
+.nav-btn { min-width:140px; padding:12px 18px; font-size:0.95rem; font-weight:600; border-radius:999px; border:1px solid transparent; background:rgba(255,255,255,0.06); color:var(--color-text-secondary); transition:all 0.24s ease; }
+.nav-btn:hover { background:rgba(255,255,255,0.12); color:var(--color-text-primary); }
+.nav-btn.on { border-color:rgba(56,111,255,0.35); background:linear-gradient(135deg, rgba(56,111,255,0.24), rgba(82,158,255,0.14)); color:var(--color-text-info); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+.stats-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+.stat-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:22px; padding:18px 20px; box-shadow:0 16px 35px rgba(0,0,0,0.16); backdrop-filter:blur(18px); }
+.stat-card strong { display:block; font-size:2rem; margin-top:10px; color:var(--color-text-primary); }
+.stat-card span { color:var(--color-text-secondary); font-size:0.88rem; }
+.card { background:rgba(8,18,36,0.96); border:1px solid rgba(255,255,255,0.08); border-radius:var(--border-radius-lg); padding:26px; box-shadow:var(--shadow-soft); backdrop-filter:blur(18px); overflow:hidden; }
+.screen { display:none; animation:fadeIn 0.32s ease both; }
+.screen.on { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:translateY(0);} }
+.presentation-card { display:grid; gap:18px; padding:38px; text-align:left; }
+.presentation-card h2 { margin:0; font-size:clamp(2.4rem,3vw,3.6rem); }
+.presentation-card p { margin:0; line-height:1.8; color:var(--color-text-secondary); font-size:1rem; }
+.field { margin-bottom:18px; }
+.field label { display:block; margin-bottom:8px; font-size:0.92rem; color:var(--color-text-secondary); }
+.field input { width:100%; padding:14px 16px; border-radius:16px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.05); color:var(--color-text-primary); font-size:0.95rem; transition:border-color 0.2s ease, background 0.2s ease; }
+.field input:focus { outline:none; border-color:rgba(56,111,255,0.6); background:rgba(255,255,255,0.12); }
+.badge { display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700; letter-spacing:0.01em; padding:8px 14px; border-radius:999px; }
+.b-info { background:rgba(56,111,255,0.14); color:var(--color-text-info); }
+.b-ok { background:rgba(24,158,117,0.16); color:var(--color-text-success); }
+.b-err { background:rgba(226,75,74,0.16); color:var(--color-text-danger); }
+.b-warn { background:rgba(255,184,77,0.16); color:var(--color-text-warning); }
+.b-gray { background:rgba(255,255,255,0.05); color:var(--color-text-secondary); }
+.sec { font-size:0.78rem; font-weight:700; color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:0.12em; margin:0 0 20px; }
+.prop-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.06); color:var(--color-text-primary); }
+.prop-row:last-child { border-bottom:none; }
+.expr { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:10px 14px; background:rgba(255,255,255,0.05); color:var(--color-text-info); font-family:var(--font-mono); font-size:0.95rem; }
+.log-line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.06); color:var(--color-text-secondary); }
+.log-line:last-child { border-bottom:none; }
+.dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.tv-wrap { overflow-x:auto; margin-top:14px; }
+table { width:100%; border-collapse:collapse; font-size:0.95rem; min-width:560px; }
+th, td { padding:14px 12px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.08); }
+th { font-weight:700; font-size:0.85rem; color:var(--color-text-secondary); }
+td { font-family:var(--font-mono); color:var(--color-text-primary); }
+tr:hover td { background:rgba(255,255,255,0.04); }
+.msg-box { border-radius:18px; padding:16px 18px; font-size:0.95rem; margin-bottom:14px; min-height:44px; line-height:1.5; }
+.msg-ok { background:rgba(24,158,117,0.14); color:var(--color-text-success); }
+.msg-err { background:rgba(226,75,74,0.14); color:var(--color-text-danger); }
+.msg-warn { background:rgba(255,184,77,0.14); color:var(--color-text-warning); }
+.step-indicator { display:flex; gap:10px; margin-bottom:22px; }
+.step { flex:1; height:6px; border-radius:999px; background:rgba(255,255,255,0.08); transition:background 0.3s ease; }
+.step.done { background:#1D9E75; }
+.step.active { background:#378ADD; }
+.card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.card-grid.one { grid-template-columns:1fr; }
+@media (max-width:1000px) { .stats-grid, .card-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:760px) { .hero { flex-direction:column; align-items:stretch; } .nav { justify-content:center; } .page { padding:0 12px; } .stats-grid, .card-grid { grid-template-columns:1fr; } button { width:100%; } }
+</style>
+
+<div class="page">
+  <section class="hero">
+    <div>
+      <h1 class="title">Projeto A3</h1>
+      <p class="subtitle">Sistema Inteligente de Autenticacao com Logica Proposicional</p>
+    </div>
+    <div class="nav">
+      <button class="nav-btn on" onclick="ir('inicio')">Inicio</button>
+      <button class="nav-btn" onclick="ir('cadastro')">Cadastro</button>
+      <button class="nav-btn" onclick="ir('login')">Login</button>
+      <button class="nav-btn" onclick="ir('tabela')">Tabela-Verdade</button>
+      <button class="nav-btn" onclick="ir('fundamentos')">Fundamentos da Logica</button>
+      <button class="nav-btn" onclick="ir('morgan')">Leis de Morgan</button>
+      <button class="nav-btn" onclick="ir('casos')">Casos Reais</button>
+      <button class="nav-btn" onclick="ir('log')">Historico</button>
+    </div>
+  </section>
+
+  <div class="stats-grid">
+    <div class="stat-card"><span>Usuarios cadastrados</span><strong id="stat-users">0</strong></div>
+    <div class="stat-card"><span>Tentativas de login</span><strong id="stat-attempts">0</strong></div>
+    <div class="stat-card"><span>Acessos permitidos</span><strong id="stat-ok">0</strong></div>
+    <div class="stat-card"><span>Acessos negados</span><strong id="stat-err">0</strong></div>
+    <div class="stat-card"><span>Taxa de sucesso</span><strong id="stat-rate">0%</strong></div>
+  </div>
+
+  <div id="tela-inicio" class="screen on">
+    <div class="card presentation-card">
+      <span class="eyebrow">Apresentacao</span>
+      <h2>Projeto A3</h2>
+      <p>Este sistema demonstra um modelo profissional de autenticacao digital que usa logica proposicional para validar cadastro, login, 2FA, tabelas verdade e as Leis de Morgan.</p>
+      <p>Perfeito para uma apresentacao academica A3, com visual futurista, painel completo e explicacoes didaticas de cada recurso.</p>
+      <button onclick="ir('cadastro')">Iniciar Demonstracao</button>
+    </div>
+  </div>
+
+  <div id="tela-cadastro" class="screen">
+    <div class="card">
+      <p class="sec">Novo usuario</p>
+      <div class="card-grid">
+        <div class="field"><label>Nome completo</label><input type="text" id="c-nome" placeholder="Ex: Ana Silva"></div>
+        <div class="field"><label>Usuario</label><input type="text" id="c-user" placeholder="Ex: ana123"></div>
+        <div class="field"><label>Senha (min. 6 caracteres)</label><input type="password" id="c-senha" placeholder="••••••"></div>
+        <div class="field"><label>Confirmar senha</label><input type="password" id="c-conf" placeholder="••••••"></div>
+      </div>
+      <div class="field" style="max-width:260px;"><label>Codigo 2FA (4 digitos numericos)</label><input type="text" id="c-2fa" placeholder="Ex: 4821" maxlength="4"></div>
+      <div id="c-msg"></div>
+      <button onclick="cadastrar()" style="width:100%">Cadastrar</button>
+    </div>
+
+    <div class="card">
+      <p class="sec">Proposicoes avaliadas no cadastro</p>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">p1</span> — Nome preenchido</span><span id="cp1" class="badge b-gray">—</span></div>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">p2</span> — Usuario preenchido</span><span id="cp2" class="badge b-gray">—</span></div>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">p3</span> — Senha com 6+ caracteres</span><span id="cp3" class="badge b-gray">—</span></div>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">p4</span> — Senhas identicas</span><span id="cp4" class="badge b-gray">—</span></div>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">p5</span> — 2FA com 4 digitos</span><span id="cp5" class="badge b-gray">—</span></div>
+      <div style="margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);">
+        <p style="font-size:0.9rem;color:var(--color-text-secondary);margin:0 0 10px">Expressao para cadastro valido:</p>
+        <span class="expr">cadastro = p1 ∧ p2 ∧ p3 ∧ p4 ∧ p5</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec">Usuarios cadastrados</p>
+      <div id="lista-users"><p style="font-size:0.95rem;color:var(--color-text-secondary);margin:0">Nenhum usuario ainda.</p></div>
+    </div>
+  </div>
+
+  <div id="tela-login" class="screen">
+    <div class="card">
+      <p class="sec">Autenticacao passo a passo</p>
+      <div class="step-indicator">
+        <div class="step active" id="s1"></div>
+        <div class="step" id="s2"></div>
+        <div class="step" id="s3"></div>
+      </div>
+      <div id="login-p1">
+        <p style="font-size:0.95rem;color:var(--color-text-secondary);margin:0 0 16px">Etapa 1 — verificar usuario e senha (p ∧ q)</p>
+        <div class="field"><label>Usuario</label><input type="text" id="l-user" placeholder="Seu usuario"></div>
+        <div class="field"><label>Senha</label><input type="password" id="l-senha" placeholder="••••••"></div>
+        <div id="l-msg1"></div>
+        <button onclick="loginP1()" style="width:100%">Verificar usuario e senha</button>
+      </div>
+      <div id="login-p2" style="display:none">
+        <p style="font-size:0.95rem;color:var(--color-text-secondary);margin:0 0 16px">Etapa 2 — verificar 2FA (r)</p>
+        <div class="msg-box msg-ok" style="margin-bottom:14px">p ∧ q = V — usuario e senha corretos. Informe o codigo 2FA.</div>
+        <div class="field" style="max-width:240px;"><label>Codigo 2FA (4 digitos)</label><input type="text" id="l-2fa" placeholder="••••" maxlength="4"></div>
+        <div id="l-msg2"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button onclick="loginP2()" style="flex:1;min-width:140px">Confirmar acesso</button>
+          <button onclick="voltarP1()" style="flex:1;min-width:140px;background:rgba(255,255,255,0.08);color:var(--color-text-primary);box-shadow:none;">Voltar</button>
+        </div>
+      </div>
+      <div id="login-ok" style="display:none">
+        <div class="msg-box msg-ok" style="font-size:1rem;font-weight:600" id="bem-vindo"></div>
+        <p style="font-size:0.95rem;color:var(--color-text-secondary);margin:12px 0 0">(p ∧ q) ∧ r = <strong style="color:var(--color-text-success)">V</strong> — acesso autorizado</p>
+        <button onclick="logout()" style="margin-top:16px;width:100%">Sair</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec">Proposicoes do login</p>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">p</span> — Usuario correto</span><span id="lp" class="badge b-gray">—</span></div>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">q</span> — Senha correta</span><span id="lq" class="badge b-gray">—</span></div>
+      <div class="prop-row"><span><span style="font-family:var(--font-mono);color:var(--color-text-info)">r</span> — Codigo 2FA correto</span><span id="lr" class="badge b-gray">—</span></div>
+      <div style="margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:10px;">
+        <span class="expr">login basico = p ∧ q</span>
+        <span class="expr">login seguro = (p ∧ q) ∧ r</span>
+        <span class="expr">acesso negado = (¬p ∨ ¬q) ∨ ¬r</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tela-tabela" class="screen">
+    <div class="card">
+      <p class="sec">Tabela-Verdade — (p ∧ q) ∧ r</p>
+      <div class="tv-wrap">
+        <table>
+          <thead><tr><th>p</th><th>q</th><th>r</th><th>p ∧ q</th><th>(p ∧ q) ∧ r</th><th>acesso</th></tr></thead>
+          <tbody id="tv-body"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.9rem;color:var(--color-text-secondary);margin:18px 0 0">A linha atual do login esta destacada em azul.</p>
+    </div>
+    <div class="card">
+      <p class="sec">Tabela-Verdade — p ∧ q (sem 2FA)</p>
+      <div class="tv-wrap">
+        <table>
+          <thead><tr><th>p</th><th>q</th><th>p ∧ q</th><th>acesso</th></tr></thead>
+          <tbody>
+            <tr class="ok-row"><td>V</td><td>V</td><td>V</td><td><span class="badge b-ok">permitido</span></td></tr>
+            <tr class="err-row"><td>V</td><td>F</td><td>F</td><td><span class="badge b-err">negado</span></td></tr>
+            <tr class="err-row"><td>F</td><td>V</td><td>F</td><td><span class="badge b-err">negado</span></td></tr>
+            <tr class="err-row"><td>F</td><td>F</td><td>F</td><td><span class="badge b-err">negado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="tela-fundamentos" class="screen">
+    <div class="card">
+      <p class="sec">Fundamentos da Logica</p>
+      <div class="card-grid">
+        <div style="background:rgba(56,111,255,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.9rem;color:var(--color-text-secondary)">Conjuncao (∧)</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Representa "e". A expressao so e verdadeira quando ambas as proposicoes sao verdadeiras.</p>
+        </div>
+        <div style="background:rgba(255,184,77,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.9rem;color:var(--color-text-secondary)">Disjuncao (∨)</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Representa "ou". A expressao e verdadeira quando pelo menos uma das proposicoes e verdadeira.</p>
+        </div>
+        <div style="background:rgba(226,75,74,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.9rem;color:var(--color-text-secondary)">Negacao (¬)</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Inverte o valor logico: verdadeiro vira falso e falso vira verdadeiro.</p>
+        </div>
+        <div style="background:rgba(24,158,117,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.9rem;color:var(--color-text-secondary)">Implicacao (→)</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Significa "se ... entao ...". A implicacao e falsa somente quando o antecedente e verdadeiro e o consequente e falso.</p>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <p class="sec">Tabela-Verdade</p>
+        <div class="tv-wrap">
+          <table>
+            <thead><tr><th>p</th><th>q</th><th>p ∧ q</th><th>p ∨ q</th><th>¬p</th><th>p → q</th></tr></thead>
+            <tbody>
+              <tr><td>V</td><td>V</td><td>V</td><td>V</td><td>F</td><td>V</td></tr>
+              <tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+              <tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td></tr>
+              <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tela-morgan" class="screen">
+    <div class="card">
+      <p class="sec">Leis de Morgan — Teoria e Aplicacao</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div style="background:rgba(85,109,255,0.12);border-radius:18px;padding:18px;">
+            <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Lei de Morgan 1</p>
+            <span class="expr">¬(p ∧ q) ≡ ¬p ∨ ¬q</span>
+          </div>
+          <div style="background:rgba(255,150,71,0.12);border-radius:18px;padding:18px;">
+            <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Lei de Morgan 2</p>
+            <span class="expr">¬(p ∨ q) ≡ ¬p ∧ ¬q</span>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:18px;padding:18px 20px;">
+          <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">O que isso significa?</p>
+          <p style="margin:0;font-size:0.95rem;color:var(--color-text-primary);line-height:1.6;">As Leis de Morgan explicam como negar uma expressao composta sem perder a logica original. Isso ajuda a entender por que um login falha quando apenas uma condicao nao e satisfeita.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec">Aplicacao das Leis de Morgan</p>
+      <div style="display:grid;gap:14px;">
+        <div style="background:rgba(56,111,255,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.88rem;color:var(--color-text-secondary)">Expressao original do login</p>
+          <span class="expr">(p ∧ q) ∧ r</span>
+        </div>
+        <div style="background:rgba(226,75,74,0.12);border-left:4px solid rgba(226,75,74,0.9);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.88rem;color:var(--color-text-secondary)">Negacao do acesso</p>
+          <span class="expr">¬((p ∧ q) ∧ r)</span>
+        </div>
+        <div style="background:rgba(32,173,211,0.12);border-left:4px solid rgba(32,173,211,0.9);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.88rem;color:var(--color-text-secondary)">Aplicando as Leis de Morgan</p>
+          <span class="expr">¬(p ∧ q) ∨ ¬r</span>
+        </div>
+        <div style="background:rgba(24,158,117,0.12);border-left:4px solid rgba(24,158,117,0.9);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 8px;font-size:0.88rem;color:var(--color-text-secondary)">Forma equivalente</p>
+          <span class="expr">(¬p ∨ ¬q) ∨ ¬r</span>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:18px;padding:18px;">
+          <p style="margin:0;font-size:0.95rem;color:var(--color-text-primary);line-height:1.6;">No sistema de login, essa equivalencia indica que o acesso e negado quando o usuario ou a senha estao incorretos, ou quando o 2FA nao coincide.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="sec">Simulador das Leis de Morgan</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px;">
+        <div>
+          <p style="font-size:0.88rem;color:var(--color-text-secondary);margin:0 0 10px">p</p>
+          <div style="display:flex;gap:10px;">
+            <button id="mp-v" onclick="setM('p',true)" style="flex:1;padding:12px 0;font-size:0.95rem">V</button>
+            <button id="mp-f" onclick="setM('p',false)" style="flex:1;padding:12px 0;font-size:0.95rem;background:rgba(255,255,255,0.08);color:var(--color-text-primary);box-shadow:none;">F</button>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.88rem;color:var(--color-text-secondary);margin:0 0 10px">q</p>
+          <div style="display:flex;gap:10px;">
+            <button id="mq-v" onclick="setM('q',true)" style="flex:1;padding:12px 0;font-size:0.95rem">V</button>
+            <button id="mq-f" onclick="setM('q',false)" style="flex:1;padding:12px 0;font-size:0.95rem;background:rgba(255,255,255,0.08);color:var(--color-text-primary);box-shadow:none;">F</button>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.88rem;color:var(--color-text-secondary);margin:0 0 10px">r</p>
+          <div style="display:flex;gap:10px;">
+            <button id="mr-v" onclick="setM('r',true)" style="flex:1;padding:12px 0;font-size:0.95rem">V</button>
+            <button id="mr-f" onclick="setM('r',false)" style="flex:1;padding:12px 0;font-size:0.95rem;background:rgba(255,255,255,0.08);color:var(--color-text-primary);box-shadow:none;">F</button>
+          </div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:18px;padding:18px 20px;margin-bottom:16px;">
+        <p style="margin:0 0 8px;font-size:0.92rem;color:var(--color-text-secondary)">Utilizacao no sistema de login</p>
+        <p style="margin:0;font-size:0.95rem;color:var(--color-text-primary);line-height:1.6;">O simulador mostra como valores de p, q e r influenciam a equivalencia logica. A expressao original e sua forma negada representam a mesma decisao de acesso.</p>
+      </div>
+      <div id="morgan-result" class="msg-box" style="margin:0;padding:18px 20px;font-size:0.95rem"></div>
+    </div>
+  </div>
+
+  <div id="tela-casos" class="screen">
+    <div class="card">
+      <p class="sec">Casos Reais de Aplicacao</p>
+      <div class="card-grid">
+        <div style="background:rgba(56,111,255,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Login bancario</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Os bancos usam logica proposicional para exigir usuario e senha corretos antes de validar fatores adicionais de seguranca.</p>
+        </div>
+        <div style="background:rgba(32,173,211,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Login Google/Microsoft</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Grandes servicos combinam autenticacoes multiplas e verificacoes condicionais para proteger acesso em escala.</p>
+        </div>
+        <div style="background:rgba(24,158,117,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Autenticacao com 2FA</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">O segundo fator e uma condicao adicional que deve ser verdadeira para autorizar o acesso em sistemas seguros.</p>
+        </div>
+        <div style="background:rgba(255,184,77,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Redes corporativas</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Firewalls e controles de acesso aplicam regras logicas para conceder ou negar acesso a recursos internos.</p>
+        </div>
+        <div style="background:rgba(226,75,74,0.12);border-radius:18px;padding:18px;">
+          <p style="margin:0 0 10px;font-size:0.92rem;color:var(--color-text-secondary)">Sistemas de seguranca</p>
+          <p style="margin:0;color:var(--color-text-primary);line-height:1.7;">Sensores, alarmes e controle de perimetro utilizam logica proposicional para detectar e responder a falhas de autenticacao.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tela-log" class="screen">
+    <div class="card">
+      <p class="sec">Painel de Auditoria</p>
+      <div id="log-conteudo"><p style="font-size:0.95rem;color:var(--color-text-secondary);margin:0">Nenhuma tentativa ainda.</p></div>
+    </div>
+    <div class="card">
+      <p class="sec">Resumo</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
+        <div style="background:rgba(255,255,255,0.04);border-radius:18px;padding:18px 20px;">
+          <p style="margin:0;font-size:0.9rem;color:var(--color-text-secondary)">Tentativas</p>
+          <p style="margin:10px 0 0;font-size:2rem;font-weight:700;color:var(--color-text-primary)" id="tot-tent">0</p>
+        </div>
+        <div style="background:rgba(24,158,117,0.14);border-radius:18px;padding:18px 20px;">
+          <p style="margin:0;font-size:0.9rem;color:var(--color-text-success)">Acessos</p>
+          <p style="margin:10px 0 0;font-size:2rem;font-weight:700;color:var(--color-text-success)" id="tot-ok">0</p>
+        </div>
+        <div style="background:rgba(226,75,74,0.14);border-radius:18px;padding:18px 20px;">
+          <p style="margin:0;font-size:0.9rem;color:var(--color-text-danger)">Negados</p>
+          <p style="margin:10px 0 0;font-size:2rem;font-weight:700;color:var(--color-text-danger)" id="tot-err">0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:0 24px 20px;color:var(--color-text-secondary);font-size:0.92rem;text-align:center;">
+  <p style="margin:0;">Projeto Academico A3 • Tema: Aplicacao da Logica Proposicional em Sistemas de Autenticacao Digital</p>
+</div>
+
+<script>
+const usuarios = [];
+const logs = [];
+let loginUser = null;
+let mState = {p:true,q:true,r:true};
+let tvHighlight = {p:null,q:null,r:null};
+
+function ir(tela) {
+  ['inicio','cadastro','login','tabela','fundamentos','morgan','casos','log'].forEach(t => {
+    document.getElementById('tela-'+t).classList.remove('on');
+  });
+  document.querySelectorAll('.nav-btn').forEach((b,i) => {
+    b.classList.toggle('on', ['inicio','cadastro','login','tabela','fundamentos','morgan','casos','log'][i] === tela);
+  });
+  document.getElementById('tela-'+tela).classList.add('on');
+  if (tela === 'tabela') renderTV();
+  if (tela === 'morgan') atualizarMorgan();
+  if (tela === 'log') renderLog();
+  updateStats();
+}
+
+function updateStats() {
+  const total = logs.length;
+  const ok = logs.filter(l=>l.ok).length;
+  const err = total - ok;
+  document.getElementById('stat-users').textContent = usuarios.length;
+  document.getElementById('stat-attempts').textContent = total;
+  document.getElementById('stat-ok').textContent = ok;
+  document.getElementById('stat-err').textContent = err;
+  document.getElementById('stat-rate').textContent = total ? Math.round((ok/total)*100) + '%' : '0%';
+}
+
+function setBadge(id,val){const el=document.getElementById(id);if(val===true){el.className='badge b-ok';el.textContent='V — verdadeiro';}else if(val===false){el.className='badge b-err';el.textContent='F — falso';}else{el.className='badge b-gray';el.textContent='—';}}
+
+function setMsg(id,txt,tipo){const el=document.getElementById(id);if(!txt){el.innerHTML='';return;}const cls=tipo==='ok'?'msg-ok':tipo==='err'?'msg-err':'msg-warn';el.innerHTML=`<div class="msg-box ${cls}">${txt}</div>`;}
+
+function cadastrar(){const nome=document.getElementById('c-nome').value.trim();const user=document.getElementById('c-user').value.trim();const senha=document.getElementById('c-senha').value;const conf=document.getElementById('c-conf').value;const twofa=document.getElementById('c-2fa').value.trim();const p1=nome.length>0;const p2=user.length>0;const p3=senha.length>=6;const p4=senha===conf&&senha.length>0;const p5=/^\d{4}$/.test(twofa);setBadge('cp1',p1);setBadge('cp2',p2);setBadge('cp3',p3);setBadge('cp4',p4);setBadge('cp5',p5);if(!p1||!p2||!p3||!p4||!p5){const erros=[];if(!p1)erros.push('nome obrigatorio');if(!p2)erros.push('usuario obrigatorio');if(!p3)erros.push('senha muito curta');if(!p4)erros.push('senhas nao conferem');if(!p5)erros.push('2FA deve ter 4 digitos');setMsg('c-msg','p1 ∧ p2 ∧ p3 ∧ p4 ∧ p5 = F — '+erros.join(', '),'err');return;}if(usuarios.find(u=>u.user===user)){setMsg('c-msg','Usuario ja existe.','err');return;}usuarios.push({nome,user,senha,twofa});setMsg('c-msg','Cadastro realizado! Expressao = V. Bem-vindo, '+nome+'.','ok');['c-nome','c-user','c-senha','c-conf','c-2fa'].forEach(id=>document.getElementById(id).value='');['cp1','cp2','cp3','cp4','cp5'].forEach(id=>setBadge(id,null));renderListaUsers();updateStats();}
+
+function renderListaUsers(){const el=document.getElementById('lista-users');if(!usuarios.length){el.innerHTML='<p style="font-size:0.95rem;color:var(--color-text-secondary);margin:0">Nenhum usuario ainda.</p>';return;}el.innerHTML=usuarios.map(u=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06)"><div style="width:34px;height:34px;border-radius:50%;background:rgba(56,111,255,0.18);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--color-text-info)">${u.nome.split(' ').map(x=>x[0]).slice(0,2).join('')}</div><span style="font-size:0.95rem;color:var(--color-text-primary)">${u.nome}</span><span class="badge b-gray" style="margin-left:auto">${u.user}</span></div>`).join('');}
+
+function loginP1(){const user=document.getElementById('l-user').value.trim();const senha=document.getElementById('l-senha').value;const found=usuarios.find(u=>u.user===user);const p=!!found;const q=found?found.senha===senha:false;setBadge('lp',p);setBadge('lq',q);setBadge('lr',null);tvHighlight={p,q,r:null};if(p&&q){loginUser=found;document.getElementById('login-p1').style.display='none';document.getElementById('login-p2').style.display='block';document.getElementById('s1').className='step done';document.getElementById('s2').className='step active';setMsg('l-msg1','','ok');}else{loginUser=null;const msg=!p?'p = F — usuario nao encontrado. Acesso negado.':'p = V, q = F — senha incorreta. Acesso negado.';setMsg('l-msg1',msg,'err');adicionarLog(user,p,q,null);}}
+
+function loginP2(){const code=document.getElementById('l-2fa').value.trim();const r=loginUser&&loginUser.twofa===code;setBadge('lr',r);tvHighlight={p:true,q:true,r};adicionarLog(loginUser?loginUser.user:'?',true,true,r);if(r){document.getElementById('login-p2').style.display='none';document.getElementById('login-ok').style.display='block';document.getElementById('s2').className='step done';document.getElementById('s3').className='step done';document.getElementById('bem-vindo').textContent='Bem-vindo, '+loginUser.nome+'! Acesso autorizado.';}else{setMsg('l-msg2','r = F — codigo 2FA invalido. (p ∧ q) ∧ r = F.','err');}}
+
+function voltarP1(){loginUser=null;document.getElementById('login-p1').style.display='block';document.getElementById('login-p2').style.display='none';document.getElementById('s1').className='step active';document.getElementById('s2').className='step';setMsg('l-msg2','','ok');['lp','lq','lr'].forEach(id=>setBadge(id,null));}
+
+function logout(){loginUser=null;document.getElementById('login-p1').style.display='block';document.getElementById('login-p2').style.display='none';document.getElementById('login-ok').style.display='none';['s1','s2','s3'].forEach((id,i)=>{document.getElementById(id).className='step'+(i===0?' active':'');});document.getElementById('l-user').value='';document.getElementById('l-senha').value='';document.getElementById('l-2fa').value='';['lp','lq','lr'].forEach(id=>setBadge(id,null));tvHighlight={p:null,q:null,r:null};}
+
+function renderTV(){const combinacoes=[[true,true,true],[true,true,false],[true,false,true],[true,false,false],[false,true,true],[false,true,false],[false,false,true],[false,false,false]];const v=x=>x?'V':'F';const h=tvHighlight;document.getElementById('tv-body').innerHTML=combinacoes.map(([p,q,r])=>{const pq=p&&q;const res=pq&&r;const hl=(h.p===p&&h.q===q&&h.r===r)||(h.r===null&&h.p===p&&h.q===q&&p&&q);const bg=hl?'background:rgba(56,111,255,0.12);':'';const badge=res?'<span class="badge b-ok">permitido</span>':'<span class="badge b-err">negado</span>';return `<tr style="${bg}"><td>${v(p)}</td><td>${v(q)}</td><td>${v(r)}</td><td>${v(pq)}</td><td>${v(res)}</td><td>${badge}</td></tr>`;}).join('');}
+
+function setM(prop,val){mState[prop]=val;['p','q','r'].forEach(k=>{document.getElementById('m'+k+'-v').style.background=mState[k]?'rgba(24,158,117,0.16)':'';document.getElementById('m'+k+'-v').style.color=mState[k]?'var(--color-text-success)':'';document.getElementById('m'+k+'-f').style.background=!mState[k]?'rgba(226,75,74,0.14)':'';document.getElementById('m'+k+'-f').style.color=!mState[k]?'var(--color-text-danger)':'';});atualizarMorgan();}
+
+function atualizarMorgan(){const {p,q,r}=mState;const v=x=>x?'V':'F';const res=(p&&q)&&r;const neg=!res;const morgan=(!p||!q)||!r;const el=document.getElementById('morgan-result');const tipo=res?'msg-ok':'msg-err';el.className='msg-box '+tipo;el.innerHTML=`<strong>(p ∧ q) ∧ r = ${v(res)}</strong><br><small style="opacity:.85">¬((p ∧ q) ∧ r) = ${v(neg)} &nbsp;|&nbsp; (¬p ∨ ¬q) ∨ ¬r = ${v(morgan)} &nbsp;|&nbsp; Equivalentes: ${neg===morgan?'SIM':'NAO'}</small>`;}
+
+function adicionarLog(user,p,q,r){const hora=new Date().toLocaleTimeString('pt-BR');const ok=p&&q&&r===true;logs.unshift({hora,user,p,q,r,ok});if(logs.length>12)logs.pop();updateStats();}
+
+function renderLog(){const el=document.getElementById('log-conteudo');if(!logs.length){el.innerHTML='<p style="font-size:0.95rem;color:var(--color-text-secondary);margin:0">Nenhuma tentativa ainda.</p>';return;}const ok=logs.filter(l=>l.ok).length;const err=logs.length-ok;document.getElementById('tot-tent').textContent=logs.length;document.getElementById('tot-ok').textContent=ok;document.getElementById('tot-err').textContent=err;const v=x=>x===null?'—':x?'V':'F';el.innerHTML=logs.map(l=>{const cls=l.ok?'dok':l.r===null?'dwarn':'derr';const msg=!l.p?'usuario invalido':!l.q?'senha invalida':l.r===false?'2FA invalido':l.r===null?'aguardando 2FA':'acesso autorizado';return `<div class="log-line"><div class="dot ${cls}"></div><span style="font-family:var(--font-mono);font-size:0.82rem">${l.hora}</span><span style="color:var(--color-text-primary);min-width:70px">${l.user}</span><span>p=${v(l.p)} q=${v(l.q)} r=${v(l.r)}</span><span style="margin-left:auto">${msg}</span></div>`;}).join('');}
+
+renderListaUsers();renderTV();atualizarMorgan();updateStats();setM('p',true);setM('q',true);setM('r',true);
+</script>
